@@ -1,0 +1,464 @@
+/**
+ * Tucursillo Academic — public upload portal (frontend).
+ */
+
+:root {
+	--tas-navy: #0f2d4a;
+	--tas-navy-soft: #1a3d5c;
+	--tas-accent: #25d366;
+	--tas-accent-hover: #1fb855;
+	--tas-surface: #ffffff;
+	--tas-border: #e2e8f0;
+	--tas-text: #1e293b;
+	--tas-muted: #64748b;
+	--tas-radius: 12px;
+	--tas-shadow: 0 8px 32px rgba(15, 45, 74, 0.12);
+}
+
+/* Full-page layout on /subir-material */
+body.tas-upload-page {
+	background: linear-gradient(165deg, var(--tas-navy) 0%, var(--tas-navy-soft) 45%, #234a6b 100%) !important;
+}
+
+body.tas-upload-page .site-content,
+body.tas-upload-page .entry-content,
+body.tas-upload-page .page-content,
+body.tas-upload-page main {
+	background: transparent !important;
+}
+
+body.tas-upload-page .tas-portal--public {
+	max-width: 920px;
+	margin: 0 auto 4rem;
+	padding: 2.5rem 1.25rem 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* Hero (outside white card) */
+.tas-portal__hero {
+	text-align: center;
+	margin-bottom: 2rem;
+	color: #fff;
+}
+
+.tas-portal__eyebrow {
+	display: inline-block;
+	margin: 0 0 0.75rem;
+	padding: 0.35rem 0.85rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 999px;
+}
+
+.tas-portal__title {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.75rem, 4vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.2;
+	color: #fff;
+}
+
+.tas-portal__subtitle {
+	margin: 0 auto;
+	max-width: 36rem;
+	font-size: 1.05rem;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.tas-portal__shell {
+	background: var(--tas-surface);
+	border-radius: var(--tas-radius);
+	box-shadow: var(--tas-shadow);
+	padding: 1.75rem 1.5rem 2rem;
+}
+
+/* Step indicator */
+.tas-steps-indicator {
+	display: flex;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0 0 1.75rem;
+	padding: 0;
+}
+
+.tas-steps-indicator__item {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.75rem 1rem;
+	border-radius: 10px;
+	background: #f1f5f9;
+	color: var(--tas-muted);
+	font-size: 0.875rem;
+	font-weight: 500;
+	transition: background 0.2s, color 0.2s;
+}
+
+.tas-steps-indicator__item.is-active {
+	background: rgba(37, 211, 102, 0.12);
+	color: var(--tas-navy);
+}
+
+.tas-steps-indicator__num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 50%;
+	background: #cbd5e1;
+	color: #fff;
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+.tas-steps-indicator__item.is-active .tas-steps-indicator__num {
+	background: var(--tas-accent);
+}
+
+/* Cards */
+.tas-portal--public .tas-card,
+.tas-portal__shell .tas-card {
+	border: none;
+	box-shadow: none;
+	padding: 0;
+	margin-bottom: 0;
+	max-width: none;
+}
+
+.tas-card__title {
+	margin: 0 0 1.25rem;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--tas-navy);
+}
+
+.tas-card__desc {
+	margin: -0.75rem 0 1.25rem;
+	color: var(--tas-muted);
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+/* Form grid */
+.tas-form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.25rem 1.5rem;
+}
+
+.tas-field--full {
+	grid-column: 1 / -1;
+}
+
+.tas-field label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--tas-text);
+}
+
+.tas-field input[type="text"],
+.tas-field select,
+.tas-lesson-content {
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+	padding: 0.7rem 0.9rem;
+	font-size: 1rem;
+	font-family: inherit;
+	color: var(--tas-text);
+	background: #f8fafc;
+	border: 1px solid var(--tas-border);
+	border-radius: 8px;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tas-field input:focus,
+.tas-field select:focus,
+.tas-lesson-content:focus {
+	outline: none;
+	border-color: var(--tas-accent);
+	box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+}
+
+.tas-content-editor {
+	border: 1px solid var(--tas-border);
+	border-radius: 8px;
+	overflow: hidden;
+	background: #f8fafc;
+}
+
+.tas-content-editor__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 0.65rem;
+	background: #eef2f7;
+	border-bottom: 1px solid var(--tas-border);
+}
+
+.tas-content-editor__loading {
+	font-size: 0.8rem;
+	color: var(--tas-muted);
+}
+
+.tas-content-editor .tas-lesson-content {
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	resize: vertical;
+	min-height: 280px;
+}
+
+.tas-content-editor .tas-lesson-content:focus {
+	box-shadow: none;
+}
+
+.tas-btn--ai {
+	background: #fff;
+	color: var(--tas-navy);
+	border: 1px solid var(--tas-border);
+	font-weight: 600;
+}
+
+.tas-btn--ai:hover:not(:disabled) {
+	border-color: var(--tas-navy-soft);
+	background: #f1f5f9;
+}
+
+.tas-btn--sm {
+	padding: 0.4rem 0.75rem;
+	font-size: 0.8125rem;
+}
+
+.tas-content-editor__hint {
+	font-size: 0.75rem;
+	color: #b45309;
+	margin-left: auto;
+}
+
+.tas-video-embed {
+	position: relative;
+	width: 100%;
+	padding-bottom: 56.25%;
+	margin: 1rem 0;
+	background: #0f172a;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.tas-video-embed iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.tas-field select {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.9rem center;
+	padding-right: 2.25rem;
+	cursor: pointer;
+}
+
+.tas-field__hint {
+	display: block;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+	color: var(--tas-muted);
+}
+
+.tas-field__hint--warn {
+	color: #b45309;
+}
+
+/* File drop zone */
+.tas-file-drop {
+	position: relative;
+}
+
+.tas-file-drop__input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.tas-file-drop__label {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	min-height: 120px;
+	padding: 1.25rem;
+	border: 2px dashed var(--tas-border);
+	border-radius: 10px;
+	background: #f8fafc;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.tas-file-drop__input:hover + .tas-file-drop__label,
+.tas-file-drop__input:focus + .tas-file-drop__label {
+	border-color: var(--tas-accent);
+	background: rgba(37, 211, 102, 0.06);
+}
+
+.tas-file-drop__icon {
+	font-size: 1.75rem;
+}
+
+.tas-file-drop__text {
+	font-weight: 600;
+	color: var(--tas-navy);
+}
+
+.tas-file-drop__hint {
+	font-size: 0.8rem;
+	color: var(--tas-muted);
+}
+
+/* Buttons */
+.tas-upload-form__actions {
+	margin-top: 1.75rem;
+}
+
+.tas-upload-form__actions--split {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: space-between;
+}
+
+.tas-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0.65rem 1.5rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+	font-family: inherit;
+	border: none;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.tas-btn:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+.tas-btn--primary {
+	background: var(--tas-accent);
+	color: #fff;
+	box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+}
+
+.tas-btn--primary:hover:not(:disabled) {
+	background: var(--tas-accent-hover);
+	transform: translateY(-1px);
+}
+
+.tas-btn--ghost {
+	background: #f1f5f9;
+	color: var(--tas-navy);
+}
+
+.tas-btn--ghost:hover:not(:disabled) {
+	background: #e2e8f0;
+}
+
+/* Notices */
+.tas-portal--public .tas-notice {
+	margin-top: 1.25rem;
+	padding: 1rem 1.15rem;
+	border-radius: 10px;
+	font-size: 0.95rem;
+	line-height: 1.45;
+}
+
+.tas-portal--public .tas-notice--success {
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #065f46;
+}
+
+.tas-portal--public .tas-notice--error,
+#tas-global-notice.tas-notice--error {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #991b1b;
+}
+
+#tas-global-notice {
+	margin-bottom: 1.25rem;
+}
+
+#tas-step-preview.is-visible,
+#tas-step-preview:not([hidden]) {
+	display: block !important;
+}
+
+#tas-step-upload[hidden] {
+	display: none !important;
+}
+
+.tas-portal--public .tas-notice a {
+	color: inherit;
+	font-weight: 600;
+}
+
+.tas-label-block {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	color: var(--tas-text);
+}
+
+.tas-lesson-content {
+	min-height: 280px;
+	line-height: 1.55;
+	resize: vertical;
+}
+
+.tas-portal--fallback {
+	margin: 2rem auto;
+	max-width: 920px;
+	padding: 0 1rem;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+@media (max-width: 640px) {
+	.tas-form-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.tas-steps-indicator__label {
+		font-size: 0.75rem;
+	}
+
+	.tas-portal__shell {
+		padding: 1.25rem 1rem 1.5rem;
+	}
+}

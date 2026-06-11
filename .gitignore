@@ -1,0 +1,7 @@
+node_modules/
+assets/js/vendor/alpine.min.js
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

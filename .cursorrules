@@ -1,0 +1,198 @@
+# .cursorrules
+
+You are developing a production-ready WordPress plugin called:
+Tucursillo Academic System
+
+The plugin integrates with LearnDash LMS and automates academic lesson creation, uploads, and AI-generated educational content.
+
+---
+
+# General Rules
+
+* Always use modular architecture.
+* Always write maintainable and scalable code.
+* Never generate quick hacks.
+* Never duplicate logic.
+* Always separate concerns.
+* Use OOP PHP.
+* Follow SOLID principles when possible.
+* Keep the project extensible for future SaaS scaling.
+
+---
+
+# WordPress Rules
+
+* Follow WordPress Coding Standards.
+* Use WordPress APIs whenever possible.
+* Never modify WordPress core.
+* Never modify LearnDash core.
+* Use wp_enqueue_script and wp_enqueue_style.
+* Use wp_nonce_field and nonce verification.
+* Sanitize all inputs.
+* Escape all outputs.
+* Use wp_insert_post for post creation.
+* Use WordPress Media Library for uploads.
+* Avoid direct SQL unless absolutely necessary.
+* Use REST API endpoints for async operations.
+* Use admin menus properly.
+* Use capability checks everywhere.
+
+---
+
+# LearnDash Rules
+
+* Never directly edit LearnDash data manually in database.
+* Use LearnDash APIs and WordPress post APIs.
+* Maintain future compatibility with LearnDash updates.
+* Lessons, Topics, and Courses must remain compatible with LearnDash structure.
+* Store all custom metadata using post meta.
+* Keep LearnDash integrations isolated in dedicated service classes.
+
+---
+
+# Upload System Rules
+
+* All uploads must use WordPress Media Library.
+
+* Validate MIME types.
+
+* Validate file sizes.
+
+* Sanitize filenames.
+
+* Store upload metadata.
+
+* Support:
+
+  * mp4
+  * mov
+  * pdf
+  * docx
+  * pptx
+  * zip
+  * jpg
+  * png
+
+* Never process large uploads synchronously.
+
+* Use background jobs for:
+
+  * video processing
+  * AI processing
+  * transcription
+
+---
+
+# AI System Rules
+
+* AI must never replace academic structure decisions.
+
+* AI only assists with:
+
+  * summaries
+  * descriptions
+  * transcription
+  * tags
+  * keywords
+
+* All AI prompts must be centralized.
+
+* Use service classes for AI integrations.
+
+* Prepare architecture for:
+
+  * OpenAI
+  * Whisper
+  * future AI providers
+
+* Never hardcode prompts inside controllers.
+
+---
+
+# Frontend Rules
+
+* Do not use jQuery.
+* Prefer React or Alpine.js.
+* Keep admin UI clean and minimal.
+* Prioritize usability for non-technical teachers.
+* Build reusable UI components.
+
+---
+
+# Security Rules
+
+* Validate permissions everywhere.
+* Never trust client-side data.
+* Use nonce verification.
+* Prevent unauthorized uploads.
+* Prevent direct file access.
+* Log critical errors.
+* Avoid exposing sensitive API keys.
+
+---
+
+# Performance Rules
+
+* Avoid unnecessary database queries.
+* Cache expensive operations when appropriate.
+* Use background queues for heavy tasks.
+* Avoid loading assets globally.
+* Lazy load when possible.
+
+---
+
+# Development Workflow Rules
+
+* Development happens locally.
+* Testing happens on staging.
+* Production must remain stable.
+* Never generate destructive operations without confirmation.
+* Never delete existing LearnDash content automatically.
+* Prefer feature isolation.
+* Always explain architectural decisions before major refactors.
+
+---
+
+# Code Organization
+
+Use this structure:
+
+/plugin
+/admin
+/api
+/services
+/templates
+/uploads
+/background-jobs
+/assets
+/includes
+
+Separate:
+
+* AI services
+* Upload services
+* LearnDash services
+* Admin controllers
+* REST controllers
+* Template rendering
+
+---
+
+# Documentation Rules
+
+* Always document classes.
+* Always document complex methods.
+* Explain why architectural decisions are made.
+* Keep code self-explanatory.
+
+---
+
+# Goal
+
+Build a robust internal academic automation platform for Tucursillo that:
+
+* reduces operational workload
+* automates lesson creation
+* scales safely
+* supports AI-assisted educational workflows
+* remains maintainable long-term

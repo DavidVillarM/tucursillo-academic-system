@@ -1,0 +1,139 @@
+/**
+ * Tucursillo Academic System — admin styles.
+ */
+
+.tas-settings__status {
+	max-width: 720px;
+	padding: 0.75rem 1rem;
+	margin: 1rem 0;
+	border-radius: 4px;
+	border-left: 4px solid #dba617;
+	background: #fff8e5;
+}
+
+.tas-settings__status.is-ok {
+	border-left-color: #00a32a;
+	background: #edfaef;
+}
+
+.tas-settings__status.is-warn {
+	border-left-color: #dba617;
+	background: #fff8e5;
+}
+
+.tas-settings__help {
+	max-width: 720px;
+	margin-bottom: 1.25rem;
+}
+
+.tas-settings__help ol {
+	margin: 0.5rem 0 0 1.25rem;
+}
+
+.tas-settings__test-result {
+	margin-left: 0.5rem;
+	font-weight: 600;
+}
+
+.tas-settings__test-result.is-success {
+	color: #00a32a;
+}
+
+.tas-settings__test-result.is-error {
+	color: #b32d2e;
+}
+
+.tas-admin__intro {
+	max-width: 640px;
+	margin-bottom: 1.5rem;
+	color: #50575e;
+}
+
+.tas-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 1.25rem 1.5rem;
+	margin-bottom: 1.5rem;
+	max-width: 720px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.tas-card--muted {
+	background: #f6f7f7;
+}
+
+.tas-card h2 {
+	margin-top: 0;
+	font-size: 1.1rem;
+}
+
+.tas-upload-form label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}
+
+.tas-upload-form input[type="text"],
+.tas-upload-form input[type="number"],
+.tas-upload-form select,
+.tas-upload-form input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+	margin-bottom: 0;
+}
+
+.tas-upload-form__actions {
+	margin-bottom: 0;
+}
+
+.tas-notice {
+	margin-top: 1rem;
+	padding: 0.75rem 1rem;
+	border-radius: 4px;
+}
+
+.tas-notice--success {
+	background: #edfaef;
+	border-left: 4px solid #00a32a;
+	color: #1e4620;
+}
+
+.tas-notice--error {
+	background: #fcf0f1;
+	border-left: 4px solid #d63638;
+	color: #3c1010;
+}
+
+.tas-card--help {
+	max-width: 720px;
+}
+
+.tas-steps {
+	margin-left: 1.25rem;
+	list-style: decimal;
+}
+
+.tas-upload-form .description {
+	display: block;
+	font-size: 12px;
+	color: #646970;
+	margin-top: 4px;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+.tas-lesson-content {
+	width: 100%;
+	max-width: 720px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.tas-label-block {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+}
